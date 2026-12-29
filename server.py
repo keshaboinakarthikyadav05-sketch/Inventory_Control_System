@@ -380,5 +380,6 @@ def api_export_csv():
     )
 
 if __name__ == "__main__":
+    debug_mode = os.getenv("FLASK_DEBUG", "false").lower() == "true"
     print("Starting AuraStock Web Application Server on http://127.0.0.1:5000 ...")
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=debug_mode)
